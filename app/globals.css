@@ -7,7 +7,6 @@ body {
   margin: 0;
   padding: 0;
   background: #d9dedb;
-  scroll-behavior: smooth;
 }
 
 *,
@@ -17,7 +16,8 @@ body {
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
+  scroll-behavior: smooth;
   text-size-adjust: 100%;
 }
 
@@ -36,4 +36,10 @@ canvas {
 ::selection {
   background: #1d5b4e;
   color: #f3f5f3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

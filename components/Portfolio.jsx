@@ -21,22 +21,6 @@ const ME = {
   github: "https://github.com/Medellin20",
 };
 
-const BOOT = [
-  "$ ./init --profile zwendeou",
-  "[ ok ] chargement du profil ................ OK",
-  "[ ok ] habilitations MSc Cybersécurité ..... OK",
-  "[ ok ] certification RNCP niv.7 (AMOA) ..... OK",
-  "[scan] audit du parc ....................... 25 modules",
-  "[ ok ] session sécurisée ................... établie",
-];
-
-const STATS = [
-  { k: "Années d'expérience", v: 5, suf: "+" },
-  { k: "Modules maîtrisés", v: 25, suf: "" },
-  { k: "Missions d'audit / AMOA", v: 3, suf: "" },
-  { k: "Projets réalisés", v: 6, suf: "+" },
-];
-
 const DOMAINES = ["Tout", "Front", "Back", "Données", "Infra & Cloud", "Sécurité", "Outils"];
 
 const PARC = [
@@ -51,6 +35,7 @@ const PARC = [
   { n: "MySQL", d: "Données", lvl: 3 },
   { n: "MongoDB", d: "Données", lvl: 3 },
   { n: "Microsoft Access", d: "Données", lvl: 2 },
+  { n: "Supabase", d: "Données", lvl: 2 },
   { n: "Docker", d: "Infra & Cloud", lvl: 2 },
   { n: "Azure", d: "Infra & Cloud", lvl: 2 },
   { n: "Réseaux CISCO", d: "Infra & Cloud", lvl: 3 },
@@ -65,6 +50,22 @@ const PARC = [
   { n: "Canva", d: "Outils", lvl: 3 },
   { n: "Documentation", d: "Outils", lvl: 3 },
   { n: "Outils IA", d: "Outils", lvl: 2 },
+];
+
+const BOOT = [
+  "$ ./init --profile zwendeou",
+  "[ ok ] chargement du profil ................ OK",
+  "[ ok ] habilitations MSc Cybersécurité ..... OK",
+  "[ ok ] certification RNCP niv.7 (AMOA) ..... OK",
+  `[scan] audit du parc ....................... ${PARC.length} modules`,
+  "[ ok ] session sécurisée ................... établie",
+];
+
+const STATS = [
+  { k: "Années d'expérience", v: 5, suf: "+" },
+  { k: "Modules maîtrisés", v: PARC.length, suf: "" },
+  { k: "Missions d'audit / AMOA", v: 3, suf: "" },
+  { k: "Projets réalisés", v: 6, suf: "+" },
 ];
 
 const PARCOURS = [
@@ -147,6 +148,41 @@ const PARCOURS = [
 ];
 
 const REALISATIONS = [
+  {
+    id: "WEB-01",
+    titre: "Sip & Read — Saison 2",
+    url: "https://sipandread.space/",
+    resume: "Plateforme événementielle dédiée à Sip & Read, une expérience culturelle immersive mêlant littérature, rencontres et divertissement. Le site propose un compte à rebours interactif, le programme détaillé, une présentation des partenaires et une bibliothèque numérique privée accessible par code.",
+    stack: ["Événement culturel", "Bibliothèque privée"],
+  },
+  {
+    id: "WEB-02",
+    titre: "NL Real Estate B.V.",
+    url: "https://nlrealestate.agency/",
+    resume: "Plateforme immobilière en néerlandais pour rechercher et louer un logement aux Pays-Bas. Le catalogue dynamique se filtre par ville, budget, nombre de chambres et type de logement. Les utilisateurs peuvent envoyer des demandes de visite et de réservation depuis le site.",
+    stack: ["Immobilier", "Recherche multicritère"],
+  },
+  {
+    id: "WEB-03",
+    titre: "Vastgoed Beheer B.V.",
+    url: "https://vastgoedbeheernl.agency/",
+    resume: "Plateforme immobilière pour une agence basée à Rotterdam. Elle présente des logements dans plusieurs villes néerlandaises, avec des fiches descriptives, des filtres avancés et des demandes de visite ou de réservation intégrées au parcours de recherche.",
+    stack: ["Immobilier", "Catalogue de logements"],
+  },
+  {
+    id: "WEB-04",
+    titre: "Locavia — Plateforme de location",
+    url: "https://locavia.agency/",
+    resume: "Plateforme de location en France qui présente des chalets, villas, appartements meublés et mobil-homes. Les visiteurs explorent les propriétés par catégorie et destination, affinent leur recherche et envoient une demande de visite ou de réservation.",
+    stack: ["Location", "Navigation par destination"],
+  },
+  {
+    id: "WEB-05",
+    titre: "Marius Abadahoué — Patati Patata",
+    url: "https://marius-abadahoue-showcase.netlify.app/",
+    resume: "Site vitrine de Marius Abadahoué, surnommé « Patati Patata », figure du bodybuilding béninois et champion du monde WFF 2026. Il présente son parcours sportif et ses accomplissements au public, aux partenaires et aux passionnés de fitness.",
+    stack: ["Site vitrine", "Parcours sportif"],
+  },
   {
     id: "APP-01",
     titre: "Plateforme collaborative — appels d'offres",
@@ -384,7 +420,8 @@ export default function Portfolio({ photo = null }) {
   font-family:'Montserrat',system-ui,sans-serif;
   font-size:16px; line-height:1.6; font-weight:400;
   -webkit-font-smoothing:antialiased; min-height:100%;
-  position:relative; overflow-x:hidden;
+  position:relative; overflow-x:clip;
+  --anchor-offset:64px;
 }
 .pf .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 .pf .display{font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.03em;line-height:.9}
@@ -410,6 +447,16 @@ export default function Portfolio({ photo = null }) {
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,224,168,.5)}70%{box-shadow:0 0 0 8px rgba(0,224,168,0)}100%{box-shadow:0 0 0 0 rgba(0,224,168,0)}}
 .pf .navlink{color:var(--muted);transition:color .2s,text-shadow .2s}
 .pf .navlink:hover{color:var(--neon);text-shadow:0 0 12px rgba(0,224,168,.6)}
+
+.pf .nav-projects{display:inline-flex;align-items:center;min-height:32px;padding-inline:10px;border:1px solid var(--line);color:var(--neon)}
+.pf .nav-projects:hover,.pf .nav-projects:focus-visible{border-color:var(--neon)}
+.pf section[id],.pf footer[id]{scroll-margin-top:var(--anchor-offset)}
+.pf .project-grid{gap:clamp(14px,2.4vw,24px)}
+.pf .project-grid .proj{height:100%;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}
+.pf .project-action{margin-top:auto;padding-top:14px}
+.pf .project-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--neon);font-family:'JetBrains Mono',monospace;font-size:12px}
+.pf .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+.pf .project-link:focus-visible,.pf .nav-projects:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
 
 .pf .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
 .pf .eyebrow-num{color:var(--neon);font-weight:700}
@@ -529,9 +576,11 @@ export default function Portfolio({ photo = null }) {
   .pf .row .row-d{display:none}
 }
 @media (max-width:640px){
-  .pf{font-size:15px}
-  .pf .status .bar{height:42px;gap:10px}
-  .pf .brand{max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pf{font-size:15px;--anchor-offset:88px}
+  .pf .status .bar{height:auto;flex-direction:column;align-items:stretch;gap:0;padding-top:8px}
+  .pf .status nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .pf .status .navlink{display:flex;align-items:center;justify-content:center;min-height:44px;padding-inline:2px;font-size:10px;letter-spacing:.04em}
+  .pf .status .nav-projects{min-height:36px;margin-block:4px}
   .pf .hero{padding:38px 0 64px}
   .pf .name{font-size:clamp(42px,17.5vw,76px);line-height:.92;overflow-wrap:anywhere}
   .pf .name .l2{-webkit-text-stroke-width:1.5px}
@@ -566,7 +615,6 @@ export default function Portfolio({ photo = null }) {
 @media (max-width:420px){
   .pf .status{font-size:10px;letter-spacing:.06em}
   .pf .status .bar{padding-inline:12px}
-  .pf .status nav{gap:10px}
   .pf .hero{padding-top:30px}
   .pf .name{font-size:clamp(38px,17vw,64px)}
   .pf .btns{display:grid;grid-template-columns:1fr}
@@ -603,16 +651,16 @@ export default function Portfolio({ photo = null }) {
 
       <header className="status">
         <div className="wrap bar">
-          <div className="flex items-center gap-2">
-            <span className="dot" />
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="dot shrink-0" />
             <span className="brand">{ME.handle}@secure</span>
             <span className="hidden md:inline" style={{ color: "var(--muted)" }}>· session chiffrée</span>
           </div>
-          <nav className="flex items-center gap-5">
-            <a className="navlink hidden md:inline" href="#parc">./parc</a>
-            <a className="navlink hidden md:inline" href="#parcours">./parcours</a>
-            <a className="navlink hidden md:inline" href="#realisations">./realisations</a>
-            <a className="navlink" href="#contact">./contact</a>
+          <nav aria-label="Navigation principale" className="flex shrink-0 items-center gap-3 md:gap-5">
+            <a className="navlink" href="#parc">Parc</a>
+            <a className="navlink" href="#parcours">Parcours</a>
+            <a className="navlink nav-projects" href="#realisations">Projets</a>
+            <a className="navlink" href="#contact">Contact</a>
           </nav>
         </div>
       </header>
@@ -748,8 +796,8 @@ export default function Portfolio({ photo = null }) {
       </section>
 
       <section className="wrap" id="realisations" style={{ paddingBottom: 92 }}>
-        <Reveal><Eyebrow num="03">Déploiements — réalisations</Eyebrow></Reveal>
-        <div className="grid md:grid-cols-2 gap-6">
+        <Reveal><Eyebrow num="03">Projets — réalisations</Eyebrow></Reveal>
+        <div className="project-grid grid md:grid-cols-2">
           {REALISATIONS.map((p) => (
             <Reveal key={p.id}>
               <article className="proj">
@@ -757,6 +805,19 @@ export default function Portfolio({ photo = null }) {
                 <h3>{p.titre}</h3>
                 <p style={{ color: "var(--muted)", fontSize: "14.5px", margin: 0 }}>{p.resume}</p>
                 <div className="stack">{p.stack.map((s) => <span key={s}>{s}</span>)}</div>
+                {p.url && (
+                  <div className="project-action">
+                    <a
+                      className="project-link"
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visiter le site de ${p.titre} (nouvel onglet)`}
+                    >
+                      Visiter le site <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                )}
               </article>
             </Reveal>
           ))}
