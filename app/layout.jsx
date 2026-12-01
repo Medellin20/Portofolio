@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./portfolio.css";
 
 export const metadata = {
   title: "Zola-Zéric WENDEOU — Architecture SI, AMOA & Audit du parc IT",
@@ -21,6 +22,9 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
+      <head>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" />
+      </head>
       <body>{children}</body>
     </html>
   );
