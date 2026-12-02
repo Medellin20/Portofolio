@@ -50,7 +50,16 @@
 .pf .project-controls .chips{padding:0;border:0}
 .pf .project-controls .chip{min-height:44px}
 .pf .project-result{color:var(--muted);margin:0 0 16px;font-size:13px}
-.pf .site-footer{border-top:1px solid var(--line);padding-block:24px}
+.pf .site-footer{border-top:1px solid var(--line);background:var(--bg2);padding-block:clamp(24px,4vw,36px) 18px}
+.pf .footer-content{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px}
+.pf .footer-name{font-weight:800;margin:0}
+.pf .footer-role{color:var(--muted);font-size:13px;margin:4px 0 0}
+.pf .footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pf .footer-email{display:inline-flex;align-items:center;min-height:44px;margin-right:6px;font-size:13px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.pf .footer-email:hover{color:var(--neon)}
+.pf .footer-profile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);color:var(--neon);font-size:12px}
+.pf .footer-profile:hover{border-color:var(--neon);background:var(--panel)}
+.pf .footer-copyright{color:var(--muted);border-top:1px solid var(--line-soft);margin:20px 0 0;padding-top:14px;font-size:11px}
 .pf .project-grid{gap:clamp(14px,2.4vw,24px)}
 .pf .project-grid .proj{height:100%;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}
 .pf .project-action{margin-top:auto;padding-top:14px}

@@ -692,7 +692,33 @@ export default function Portfolio({ page = "accueil", photo = null }) {
       }
       </main>
       <footer className="site-footer">
-        <div className="wrap k">© {new Date().getFullYear()} {ME.prenom} {ME.nom}</div>
+        <div className="wrap">
+          <div className="footer-content">
+            <div>
+              <p className="footer-name">{ME.prenom} {ME.nom}</p>
+              <p className="footer-role">{ME.role}</p>
+            </div>
+            <nav className="footer-links" aria-label="Liens professionnels">
+              <a className="footer-email" href={`mailto:${ME.email}`}>{ME.email}</a>
+              {[
+                { name: "LinkedIn", url: ME.linkedin },
+                { name: "GitHub", url: ME.github },
+              ].map(({ name, url }) => (
+                <a
+                  key={name}
+                  className="footer-profile mono"
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${name} (nouvel onglet)`}
+                >
+                  {name} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+          <p className="footer-copyright mono">© {new Date().getFullYear()} {ME.prenom} {ME.nom}</p>
+        </div>
       </footer>
     </div>
   );
