@@ -149,41 +149,43 @@ const PARCOURS = [
   },
 ];
 
+const WEB_STACK = ["Next.js", "React.js", "Supabase", "Tailwind CSS"];
+
 const REALISATIONS = [
   {
     id: "WEB-01",
     titre: "Sip & Read — Saison 2",
     url: "https://sipandread.space/",
     resume: "Plateforme événementielle dédiée à Sip & Read, une expérience culturelle immersive mêlant littérature, rencontres et divertissement. Le site propose un compte à rebours interactif, le programme détaillé, une présentation des partenaires et une bibliothèque numérique privée accessible par code.",
-    stack: ["Événement culturel", "Bibliothèque privée"],
+    stack: ["Événement culturel", "Bibliothèque privée", ...WEB_STACK],
   },
   {
     id: "WEB-02",
     titre: "NL Real Estate B.V.",
     url: "https://nlrealestate.agency/",
     resume: "Plateforme immobilière en néerlandais pour rechercher et louer un logement aux Pays-Bas. Le catalogue dynamique se filtre par ville, budget, nombre de chambres et type de logement. Les utilisateurs peuvent envoyer des demandes de visite et de réservation depuis le site.",
-    stack: ["Immobilier", "Recherche multicritère"],
+    stack: ["Immobilier", "Recherche multicritère", ...WEB_STACK],
   },
   {
     id: "WEB-03",
     titre: "Vastgoed Beheer B.V.",
     url: "https://vastgoedbeheernl.agency/",
     resume: "Plateforme immobilière pour une agence basée à Rotterdam. Elle présente des logements dans plusieurs villes néerlandaises, avec des fiches descriptives, des filtres avancés et des demandes de visite ou de réservation intégrées au parcours de recherche.",
-    stack: ["Immobilier", "Catalogue de logements"],
+    stack: ["Immobilier", "Catalogue de logements", ...WEB_STACK],
   },
   {
     id: "WEB-04",
     titre: "Locavia — Plateforme de location",
     url: "https://locavia.agency/",
     resume: "Plateforme de location en France qui présente des chalets, villas, appartements meublés et mobil-homes. Les visiteurs explorent les propriétés par catégorie et destination, affinent leur recherche et envoient une demande de visite ou de réservation.",
-    stack: ["Location", "Navigation par destination"],
+    stack: ["Location", "Navigation par destination", ...WEB_STACK],
   },
   {
     id: "WEB-05",
     titre: "Marius Abadahoué — Patati Patata",
     url: "https://marius-abadahoue-showcase.netlify.app/",
     resume: "Site vitrine de Marius Abadahoué, surnommé « Patati Patata », figure du bodybuilding béninois et champion du monde WFF 2026. Il présente son parcours sportif et ses accomplissements au public, aux partenaires et aux passionnés de fitness.",
-    stack: ["Site vitrine", "Parcours sportif"],
+    stack: ["Site vitrine", "Parcours sportif", ...WEB_STACK],
   },
   {
     id: "APP-01",
